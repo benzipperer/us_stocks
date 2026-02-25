@@ -54,7 +54,7 @@ def compute_yearly_cumulative_returns(prices):
 
     for year in years:
         year_data = close[close.index.year == year].dropna()
-        if len(year_data) < 50:  # Skip years with insufficient data
+        if len(year_data) < 10:  # Skip years with insufficient data
             continue
 
         # Get the last close of the previous year as the base
