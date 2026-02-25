@@ -143,30 +143,29 @@ def create_figure(sp500_yearly, intl_yearly, highlight_year=2025):
         ax.plot(data["trading_day"], data["diff"],
                 color=color, alpha=alpha, linewidth=linewidth, zorder=1)
 
-    # Plot current year (2026) if different from highlight year
-    if current_year != highlight_year and current_year in diff_yearly:
-        data = diff_yearly[current_year]
-        ax.plot(data["trading_day"], data["diff"],
-                color="#990F3D", linewidth=1.8, zorder=2, alpha=0.8)
-        last_x = data["trading_day"].iloc[-1]
-        last_y = data["diff"].iloc[-1]
-        ax.annotate(str(current_year), xy=(last_x, last_y),
-                    xytext=(5, 0), textcoords="offset points",
-                    fontsize=9, fontweight="bold", color="#990F3D",
-                    va="center")
-
-    # Plot highlighted year on top
+    # Plot 2025 in dark/black
     if highlight_year in diff_yearly:
         data = diff_yearly[highlight_year]
         ax.plot(data["trading_day"], data["diff"],
-                color="#0F5499", linewidth=2.5, zorder=3)
+                color="#262A33", linewidth=2.5, zorder=3)
 
-        # Add year label at end of line
         last_x = data["trading_day"].iloc[-1]
         last_y = data["diff"].iloc[-1]
         ax.annotate(str(highlight_year), xy=(last_x, last_y),
                     xytext=(5, 0), textcoords="offset points",
-                    fontsize=11, fontweight="bold", color="#0F5499",
+                    fontsize=11, fontweight="bold", color="#262A33",
+                    va="center")
+
+    # Plot 2026 in red
+    if current_year != highlight_year and current_year in diff_yearly:
+        data = diff_yearly[current_year]
+        ax.plot(data["trading_day"], data["diff"],
+                color="#C0392B", linewidth=2.5, zorder=3)
+        last_x = data["trading_day"].iloc[-1]
+        last_y = data["diff"].iloc[-1]
+        ax.annotate(str(current_year), xy=(last_x, last_y),
+                    xytext=(5, 0), textcoords="offset points",
+                    fontsize=11, fontweight="bold", color="#C0392B",
                     va="center")
 
     # Label a few notable historical years for context
